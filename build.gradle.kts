@@ -66,7 +66,40 @@ dependencies {
     //1. Validate the input
     implementation("org.springframework.boot:spring-boot-starter-validation")
 
+    //Querydsl
+    //1. Dynamic Query Support
+    //  -> Handles complex search conditions easily. (filter by tag + date + author etc.)
+    //2. Compile-time Check
+    //  -> Detects errors in queries at compile
+    //3. High Productivity
+    //  -> Provides code auto-completion within the IDE for writing queries.
+    val querydslVersion = dependencyManagement.importedProperties["querydsl.version"]
+    implementation("com.querydsl:querydsl-jpa:5.0.0:jakarta")
+    annotationProcessor("com.querydsl:querydsl-apt:$querydslVersion:jakarta")
+    annotationProcessor("jakarta.annotation:jakarta.annotation-api")
+    annotationProcessor("jakarta.persistence:jakarta.persistence-api")
+}
 
+//Querydsl - Direction of QClass
+val querydslDir = "src/main/generated"
+
+//Querydsl - Recognize to IDE about java source in "generated" folder.
+sourceSets {
+    getByName("main") {
+        java.srcDirs(querydslDir)
+    }
+}
+
+//Querydsl - Order to generate java source into "generated" folder.
+tasks.withType<JavaCompile> {
+    options.generatedSourceOutputDirectory.set(file(querydslDir))
+}
+
+//Querydsl - Delete the generated QClass when build is cleaned.
+tasks.named("clean") {
+    doLast {
+        file(querydslDir).deleteRecursively()
+    }
 }
 
 tasks.withType<Test> {
