@@ -50,7 +50,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 
     //Thymeleaf
-    //1. Make view instead of JSP
+    //1. Make templates instead of JSP
     //2. Can check the UI without server (JSP need server)
     //3. Can deploy in JAR
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
@@ -78,6 +78,10 @@ dependencies {
     annotationProcessor("com.querydsl:querydsl-apt:$querydslVersion:jakarta")
     annotationProcessor("jakarta.annotation:jakarta.annotation-api")
     annotationProcessor("jakarta.persistence:jakarta.persistence-api")
+
+    //mySQL
+    runtimeOnly("com.mysql:mysql-connector-j")
+
 }
 
 //Querydsl - Direction of QClass
