@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME | MOGURI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <a href="/main" class="logo-main">MOGURI</a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="/moguri/dashboard">Dash Board</a></li>
+            <li><a href="/moguri/article" class="highlight-menu">🔥 Article</a></li>
+            <li><a href="/moguri/game">Game</a></li>
+            <li><button class="login-btn">Login</button></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1 class="main-title">
+        <span class="title-w">S</span>tudy <span class="title-m">W</span>ith <span class="title-e">ME</span>
+    </h1>
+
+    <h2 class="main-subtitle">
+        <span class="brand-name">MOGURI</span> : All information about IT/Korea
+    </h2>
+
+    <div class="description-box">
+        <p>
+            <strong>MOGURI</strong>is a personal project about programing.<br>
+            All contents are not real.
+        </p>
+    </div>
+
+    <a href="/moguri/article" class="cta-button">
+        🔥 Go to Article ➔
+    </a>
+</main>
+
+<footer>
+    <div class="footer-links">
+        <a href="#">Update</a>
+        <a href="#">Discord</a>
+    </div>
+
+    <div class="copyright-law">
+
+    </div>
+</footer>
+
+</body>
+</html>

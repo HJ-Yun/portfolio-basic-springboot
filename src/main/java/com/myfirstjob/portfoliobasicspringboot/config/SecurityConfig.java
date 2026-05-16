@@ -16,7 +16,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         //Set authorize without login
                         .requestMatchers("/css/**","/js/**","/images/**").permitAll()
-                        .requestMatchers("/","/main").permitAll()
+                        .requestMatchers("/","/main","/moguri/**").permitAll()
                         //Set authorize about other pages (need login)
                         .anyRequest().authenticated()
                 )

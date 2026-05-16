@@ -8,11 +8,11 @@ public class MainController {
 
     @GetMapping("/main")
     public String loadMain(){
-        return "common/main";
+        return "main";
     }
 
     @GetMapping("/")
     public String redirectMain(){
-        return "redirect:common/main";
+        return "redirect:main";
     }
 }
